@@ -45,7 +45,12 @@ def _get_kernel_id() -> str:
     """ Returns the kernel ID of the ipykernel.
     """
     connection_file = Path(ipykernel.get_connection_file()).stem
-    kernel_id = connection_file.split('-', 1)[1]
+    try:
+        kernel_id = connection_file.split('-', 1)[1]
+    except IndexError as err:
+        raise RuntimeError(
+            'Connection file name has unexpected format: {connection_file!r}'
+        ) from err
 
     return kernel_id
 
